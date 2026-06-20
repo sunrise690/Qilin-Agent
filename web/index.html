@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qilin-Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="input-panel">
+        <header class="brand">
+          <div class="mark">A</div>
+          <div>
+            <h1>Qilin-Agent</h1>
+            <p>放入题目和资料，自动分析并生成论文草稿。</p>
+          </div>
+        </header>
+
+        <form id="agent-form" class="form">
+          <label>
+            <span>模式</span>
+            <select id="workflow"></select>
+          </label>
+
+          <label>
+            <span>题目 / 任务说明</span>
+            <textarea id="problem" rows="10" placeholder="把赛题、课程论文要求或研究任务粘贴到这里。"></textarea>
+          </label>
+
+          <label>
+            <span>资料上传</span>
+            <input id="files" type="file" multiple />
+          </label>
+
+          <div id="file-list" class="file-list">还没有选择资料。</div>
+
+          <label>
+            <span>希望输出</span>
+            <input id="target" value="生成一版可继续打磨的论文草稿" />
+          </label>
+
+          <button id="submit" type="submit">开始分析</button>
+        </form>
+      </section>
+
+      <section class="result-panel">
+        <div class="result-head">
+          <div>
+            <p class="eyebrow">Agent Output</p>
+            <h2 id="status-title">等待题目和资料</h2>
+          </div>
+          <div id="progress">0%</div>
+        </div>
+
+        <div class="progress-bar">
+          <span id="progress-fill"></span>
+        </div>
+
+        <div id="stages" class="stages"></div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="analysis" type="button">分析</button>
+          <button class="tab" data-tab="draft" type="button">论文草稿</button>
+          <button class="tab" data-tab="risks" type="button">风险</button>
+        </div>
+
+        <section id="analysis" class="tab-panel active">
+          <div class="empty">启动后会显示题目分析、任务类型、建模路线和图表计划。</div>
+        </section>
+
+        <section id="draft" class="tab-panel">
+          <div class="draft-actions">
+            <button id="copy-draft" type="button" disabled>复制草稿</button>
+          </div>
+          <pre id="paper-draft">还没有生成论文草稿。</pre>
+        </section>
+
+        <section id="risks" class="tab-panel">
+          <div class="empty">风险清单会在分析后生成。</div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
